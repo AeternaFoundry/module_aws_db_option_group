@@ -21,6 +21,8 @@ Optional:
         - port (optional)
         - version (optional)
         - vpc_security_group_memberships (optional)
+    - timeouts (block):
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -44,6 +46,9 @@ EOT
       version                        = optional(string)
       vpc_security_group_memberships = optional(set(string))
     })))
+    timeouts = optional(object({
+      delete = optional(string)
+    }))
   }))
   # Note: 9 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }

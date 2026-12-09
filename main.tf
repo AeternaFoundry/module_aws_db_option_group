@@ -28,5 +28,12 @@ resource "aws_db_option_group" "db_option_groups" {
       vpc_security_group_memberships = option.value.vpc_security_group_memberships
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      delete = timeouts.value.delete
+    }
+  }
 }
 
